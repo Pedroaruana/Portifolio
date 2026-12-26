@@ -95,6 +95,17 @@ const translations = {
     'exp.bullet5': 'Support with IT infrastructure: organizing, inventory and equipment support for the company',
     'exp.tag-support': 'IT Support',
     'exp.reference': 'Reference letter available',
+    'exp-babushka.role': 'AI Solutions Engineer',
+    'exp-babushka.period': 'Dec 2026 – present',
+    'exp-babushka.duration': 'Full-time',
+    'exp-babushka.location': 'Remote',
+    'exp-babushka.bullet1': 'I build <strong>full stack</strong> features for Babushka\'s internal portal, used by the team every day, from architecture and prototype to production',
+    'exp-babushka.bullet2': 'Created the portal\'s what\'s new area, which shows the team the improvements in each release',
+    'exp-babushka.bullet3': 'Built the timesheet task search, with filters and an optimized server-side query',
+    'exp-babushka.bullet4': 'I design architecture and interface prototypes with <strong>AI agents</strong>, focused on permissions, security and human confirmation of actions',
+    'exp-babushka.bullet5': 'I use AI agents in development, with code review, <strong>automated tests</strong> and validation before every delivery',
+    'tag.ai-agents': 'AI Agents',
+    'tag.architecture': 'Architecture',
     'exp-taskflow.role': 'Tech Lead · TaskFlow (Open Source)',
     'exp-taskflow.period': 'Aug 2026 – Nov 2026',
     'exp-taskflow.duration': 'Open Source · Tech Lead',
@@ -145,7 +156,7 @@ const translations = {
     'cert.label': '/ certificates',
     'cert.title': 'Certifications & Recognition',
     'cert.desc': 'Certifications issued by recognized institutions and work selected by open projects.',
-    'hack.title': 'Hack Brasil finalist with SkunkScan',
+    'hack.title': 'Hacktoon Hack Brasil finalist with SkunkScan',
     'hack.desc': 'Crypto Skunks team project, Cybersecurity track, selected for the in-person final at the University of São Paulo School of Medicine on December 12, 2026.',
     'hack.slots': 'spots per track',
     'hack.checks': 'checks',
@@ -1550,7 +1561,7 @@ window.addEventListener('scroll', () => {
       const y = r.top + Math.min(r.height * 0.5, 40)
       Object.assign(c.box.style, { left: `${r.left - 4}px`, top: `${r.top - 4}px`, width: `${r.width + 8}px`, height: `${r.height + 8}px` })
       const dist = Math.hypot(x - c.x, y - c.y)
-      await fly(c, x, y, clamp(160 + dist * 0.45, 200, 480))
+      await fly(c, x, y, clamp(120 + dist * 0.34, 150, 360))
       c.box.classList.add('on')
     }
 
@@ -1559,9 +1570,9 @@ window.addEventListener('scroll', () => {
       while (queue.length) {
         const el = queue.shift()
         await moveTo(c, el)
-        await sleep(40 + Math.random() * 60)
+        await sleep(30 + Math.random() * 45)
         el.classList.add('built')
-        await sleep(80)
+        await sleep(60)
         c.box.classList.remove('on')
       }
     }
@@ -1584,7 +1595,7 @@ window.addEventListener('scroll', () => {
           await sleep(60)
         }
         const queue = [...g.targets]
-        await Promise.all(cursors.map((c, i) => work(c, queue, i * 90)))
+        await Promise.all(cursors.map((c, i) => work(c, queue, i * 70)))
       }
       const sw = section.getBoundingClientRect().width
       await Promise.all(cursors.map((c, i) => {
